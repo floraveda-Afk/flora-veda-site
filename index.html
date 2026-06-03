@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flora Veda Living — Heal from the inside. Live in alignment.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --cream:   #f1e9da;
+      --cream-2: #e8ddc9;
+      --white:   #faf7f0;
+      --ink:     #14110d;
+      --ink-70:  rgba(20,17,13,0.72);
+      --ink-50:  rgba(20,17,13,0.50);
+      --ink-30:  rgba(20,17,13,0.30);
+      --line:    rgba(20,17,13,0.16);
+      --earth:   #6b5c4a;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--cream); color: var(--ink); font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+    .eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 0.35em; text-transform: uppercase; color: var(--ink-50); }
+    .section { position: relative; padding: 120px 24px; }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    .center { text-align: center; }
+    em.script { font-family: 'EB Garamond', serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+
+    /* ── NAV (over hero video) ── */
+    nav {
+      position: absolute; top: 0; left: 0; right: 0; z-index: 20;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 26px 34px;
+    }
+    .nav-brand { font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink); }
+    .nav-brand .living { color: #ffffff; }
+    .nav-tag { font-size: 10px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink); }
+
+    /* ── HERO (full-bleed video) ── */
+    .hero { position: relative; min-height: 100vh; overflow: hidden; display: flex; align-items: center; }
+    .hero-video { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+    .hero-video video { width: 100%; height: 100%; object-fit: cover; }
+    .hero-video::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(241,233,218,0.10) 0%, rgba(241,233,218,0.00) 30%, rgba(241,233,218,0.10) 78%, rgba(241,233,218,0.30) 100%);
+    }
+    .hero-inner { position: relative; z-index: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 34px; }
+    .hero .eyebrow { display: block; color: var(--ink); margin-bottom: 22px; }
+    .hero h1 {
+      font-size: clamp(44px, 8vw, 104px);
+      font-weight: 900;
+      line-height: 1.04;            /* roomy so the italic 'g' never overlaps */
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 2px 34px rgba(0,0,0,0.4);
+      max-width: 14ch;
+    }
+    .hero h1 em.script { font-size: 0.82em; text-transform: none; font-weight: 400; display: inline-block; padding-bottom: 0.08em; }
+    .hero .scroll-hint { margin-top: 32px; font-size: 10px; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ink); }
+
+    /* ── INTRO + FORM (cream) ── */
+    .intro { background: var(--cream); text-align: center; border-bottom: 1px solid var(--line); }
+    .intro .sub { font-size: 17px; line-height: 1.75; color: var(--ink-70); max-width: 560px; margin: 0 auto 40px; }
+    .intro .sub em.script { color: var(--ink); }
+    .form-wrap { width: 100%; max-width: 440px; margin: 0 auto; }
+    .form-label { font-size: 10px; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ink-50); margin-bottom: 14px; display: block; }
+    .form-row { display: flex; border: 1px solid var(--ink); background: var(--white); }
+    .form-row:focus-within { box-shadow: 0 0 0 1px var(--ink); }
+    .form-row input { flex: 1; background: transparent; border: none; outline: none; padding: 16px 20px; font-family: 'Inter', sans-serif; font-size: 13px; color: var(--ink); letter-spacing: 0.03em; }
+    .form-row input::placeholder { color: var(--ink-30); }
+    .form-row button { background: var(--ink); color: var(--cream); border: none; padding: 16px 26px; font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; transition: opacity 0.2s; white-space: nowrap; }
+    .form-row button:hover { opacity: 0.82; }
+    .form-note { font-size: 11px; color: var(--ink-30); margin-top: 12px; letter-spacing: 0.03em; }
+    .success { display: none; font-size: 15px; color: var(--ink-70); padding: 22px 0; }
+
+    /* ── MANIFESTO ── */
+    .manifesto { background: var(--white); border-bottom: 1px solid var(--line); text-align: center; }
+    .manifesto .eyebrow { display: block; margin-bottom: 28px; }
+    .big-quote { font-size: clamp(26px, 3.5vw, 42px); font-weight: 900; line-height: 1.16; letter-spacing: -0.025em; max-width: 760px; margin: 0 auto 36px; text-wrap: balance; }
+    .big-quote em.script { font-weight: 400; display: block; margin-top: 14px; font-size: 1.05em; text-wrap: balance; }
+    .body-col { max-width: 560px; margin: 0 auto; font-size: 16px; line-height: 1.8; color: var(--ink-70); }
+    .body-col p + p { margin-top: 20px; }
+    .body-col strong { color: var(--ink); font-weight: 700; }
+
+    /* ── ALTERNATING MEDIA + TEXT (Shellworks style) ── */
+    .mt { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; min-height: 60vh; border-bottom: 1px solid var(--line); }
+    .mt .media { position: relative; overflow: hidden; background: var(--cream-2); min-height: 320px; }
+    .mt .media img, .mt .media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .mt .media.product { background: var(--cream); }
+    .mt .media.product img { object-fit: contain; padding: 7% 12%; }
+    .mt .copy { display: flex; flex-direction: column; justify-content: center; padding: 96px 7vw; background: var(--cream); }
+    .mt.alt .media { order: 2; }
+    .mt .copy .eyebrow { display: block; margin-bottom: 10px; }
+    .mt .copy h2 { font-size: clamp(28px, 3.6vw, 46px); font-weight: 900; line-height: 1.04; letter-spacing: -0.03em; text-transform: uppercase; margin-bottom: 20px; max-width: 14ch; }
+    .mt .copy h2 em.script { text-transform: none; font-size: 0.9em; display: block; line-height: 0.95; margin-top: -6px; }
+    .mt .copy p { font-size: 16px; line-height: 1.8; color: var(--ink-70); max-width: 46ch; }
+    .mt .copy p + p { margin-top: 16px; }
+    .mt .copy strong { color: var(--ink); }
+
+    /* ── ROOMS GRID ── */
+    .rooms-head { max-width: 720px; margin: 0 auto 60px; }
+    .rooms-head h2 { font-size: clamp(30px, 5vw, 56px); font-weight: 900; line-height: 1.0; letter-spacing: -0.03em; text-transform: uppercase; margin-bottom: 20px; }
+    .rooms-head h2 em.script { text-transform: none; }
+    .rooms-head p { font-size: 16px; line-height: 1.7; color: var(--ink-70); }
+    .rooms-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .room { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 38px 22px; min-height: 150px; display: flex; flex-direction: column; justify-content: flex-end; transition: background 0.25s; }
+    .room:hover { background: var(--cream-2); }
+    .room .num { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; color: var(--ink-30); margin-bottom: auto; }
+    .room .name { font-size: 19px; font-weight: 900; letter-spacing: -0.02em; text-transform: uppercase; }
+    .room .note { font-size: 12px; color: var(--ink-50); margin-top: 6px; line-height: 1.4; }
+    .rooms-foot { text-align: center; margin-top: 48px; font-family: 'EB Garamond', serif; font-style: italic; font-size: clamp(22px, 3.4vw, 34px); color: var(--ink); }
+    .two-up { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 1000px; margin: 0 auto 56px; }
+    .two-up figure { border: 1px solid var(--line); overflow: hidden; background: var(--cream-2); }
+    .two-up img { width: 100%; height: 400px; object-fit: cover; display: block; }
+    .two-up figcaption { font-size: 12px; color: var(--ink-50); padding: 13px 16px; border-top: 1px solid var(--line); text-align: left; }
+
+    /* ── FREQUENCY ── */
+    .frequency { background: var(--ink); color: var(--cream); text-align: center; }
+    .frequency .eyebrow { color: rgba(241,233,218,0.5); display: block; margin-bottom: 26px; }
+    .frequency h2 { font-size: clamp(28px, 4.6vw, 50px); font-weight: 900; line-height: 1.08; letter-spacing: -0.03em; max-width: 820px; margin: 0 auto 30px; }
+    .frequency h2 em.script { font-weight: 400; color: #e8ddc9; }
+    .frequency p { max-width: 540px; margin: 0 auto; font-size: 16px; line-height: 1.8; color: rgba(241,233,218,0.72); }
+    .frequency p strong { color: var(--cream); font-weight: 700; }
+
+    /* ── PARTNERSHIP ── */
+    .partner { text-align: center; }
+    .partner .eyebrow { display: block; margin-bottom: 24px; }
+    .partner h2 { font-size: clamp(30px, 5vw, 58px); font-weight: 900; line-height: 0.98; letter-spacing: -0.035em; text-transform: uppercase; max-width: 820px; margin: 0 auto 26px; }
+    .partner h2 em.script { text-transform: none; }
+    .partner-lead { max-width: 600px; font-size: 17px; line-height: 1.75; color: var(--ink-70); margin: 0 auto 56px; }
+    .partner-lead strong { color: var(--ink); }
+    .media-feature { position: relative; width: 100%; border: 1px solid var(--ink); overflow: hidden; margin-bottom: 16px; background: #000; }
+    .media-feature video { width: 100%; display: block; }
+    .media-caption { font-size: 11px; letter-spacing: 0.04em; color: var(--ink-50); margin-bottom: 64px; }
+    .media-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; margin: 0 auto 64px; max-width: 1000px; }
+    .media-grid figure { background: transparent; }
+    .media-grid img { width: 100%; height: 300px; object-fit: contain; object-position: center; display: block; }
+    .media-grid figcaption { font-size: 12px; line-height: 1.55; color: var(--ink-50); padding: 20px 6px 0; text-align: center; }
+    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); text-align: left; }
+    .why { padding: 34px 30px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); }
+    .why:last-child { border-right: none; }
+    .why h3 { font-size: 14px; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; margin-bottom: 12px; }
+    .why p { font-size: 14px; line-height: 1.7; color: var(--ink-70); }
+    .partner-foot { margin-top: 40px; font-size: 13px; color: var(--ink-50); text-align: center; }
+    .partner-foot a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ── PROCESS (how it's made) ── */
+    .process { background: var(--ink); color: var(--cream); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: center; }
+    .process .eyebrow { display: block; margin-bottom: 24px; color: rgba(241,233,218,0.5); }
+    .process h2 { font-size: clamp(30px, 5vw, 56px); font-weight: 900; line-height: 1.0; letter-spacing: -0.03em; text-transform: uppercase; margin-bottom: 22px; color: #ffffff; }
+    .process h2 em.script { text-transform: none; color: #e8ddc9; }
+    .process-lead { max-width: 600px; font-size: 16px; line-height: 1.75; color: rgba(241,233,218,0.72); margin: 0 auto 60px; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .step { text-align: left; }
+    .step .loop { width: 100%; aspect-ratio: 1/1; border: 1px solid rgba(241,233,218,0.18); overflow: hidden; background: #000; margin-bottom: 20px; }
+    .step .loop img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .step .st-num { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; color: rgba(241,233,218,0.4); }
+    .step h3 { font-size: 15px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; margin: 8px 0 10px; color: #ffffff; }
+    .step p { font-size: 14px; line-height: 1.7; color: rgba(241,233,218,0.72); }
+
+    /* ── CHARITY ── */
+    .giving { text-align: center; }
+    .giving .eyebrow { display: block; margin-bottom: 24px; }
+    .giving h2 { font-size: clamp(30px, 5vw, 58px); font-weight: 900; line-height: 0.98; letter-spacing: -0.035em; text-transform: uppercase; max-width: 800px; margin: 0 auto 26px; }
+    .giving h2 em.script { text-transform: none; }
+    .giving-lead { max-width: 600px; font-size: 17px; line-height: 1.75; color: var(--ink-70); margin: 0 auto 56px; }
+    .giving-lead strong { color: var(--ink); }
+    .give-two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 1000px; margin: 0 auto 44px; }
+    .give-two figure { border: 1px solid var(--line); overflow: hidden; background: var(--cream-2); }
+    .give-two img { width: 100%; height: 380px; object-fit: cover; display: block; }
+    .give-two figcaption { font-size: 12px; color: var(--ink-50); padding: 14px 16px; border-top: 1px solid var(--line); text-align: left; }
+    .give-note { font-size: 12px; color: var(--ink-30); letter-spacing: 0.02em; }
+
+    /* ── CTA ── */
+    .cta { background: var(--white); border-top: 1px solid var(--line); text-align: center; }
+    .cta h2 { font-size: clamp(28px, 4.5vw, 48px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.0; text-transform: uppercase; margin-bottom: 18px; }
+    .cta h2 em.script { text-transform: none; }
+    .cta .sub { font-size: 16px; line-height: 1.75; color: var(--ink-70); max-width: 520px; margin: 0 auto 40px; }
+    .promises { display: flex; gap: 36px; justify-content: center; flex-wrap: wrap; margin: 52px auto 0; }
+    .promise { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-30); }
+    .pod-teaser { margin-top: 44px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-50); }
+    .pod-teaser strong { color: var(--ink); font-weight: 700; }
+    .social-links { display: flex; gap: 30px; justify-content: center; margin-top: 28px; }
+    .social-links a { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-30); text-decoration: none; transition: color 0.2s; }
+    .social-links a:hover { color: var(--ink); }
+
+    /* ── TICKER ── */
+    .ticker { background: var(--ink); overflow: hidden; padding: 12px 0; }
+    .ticker-track { display: inline-flex; animation: tick 30s linear infinite; white-space: nowrap; }
+    .ticker-track span { font-size: 9px; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(241,233,218,0.45); padding: 0 36px; }
+    .ticker-track .sep { color: rgba(241,233,218,0.15); padding: 0; }
+    @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 860px) {
+      .section { padding: 84px 22px; }
+      .mt { grid-template-columns: 1fr; }
+      .mt .media { min-height: 56vh; order: -1 !important; }
+      .mt.alt .media { order: -1; }
+      .mt .copy { padding: 64px 24px; }
+      .steps { grid-template-columns: 1fr; gap: 40px; max-width: 420px; margin: 0 auto; }
+      .step .loop { max-width: 260px; }
+      .rooms-grid { grid-template-columns: repeat(2, 1fr); }
+      .two-up { grid-template-columns: 1fr; }
+      .two-up img { height: 280px; }
+      .media-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .why, .why:last-child { border-right: none; padding: 26px 0; }
+      .give-two { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      nav { padding: 16px 18px; }
+      .nav-brand { font-size: 11px; letter-spacing: 0.18em; }
+      .nav-tag { font-size: 9px; }
+      .section { padding: 66px 20px; }
+      /* hero */
+      .hero-inner { padding: 0 22px; }
+      .hero .eyebrow { font-size: 9px; letter-spacing: 0.28em; margin-bottom: 16px; }
+      .hero h1 { font-size: 38px; line-height: 1.08; letter-spacing: -0.03em; max-width: 18ch; }
+      /* manifesto */
+      .big-quote { font-size: 26px; line-height: 1.22; }
+      /* product taster + alt blocks */
+      .mt .media, .mt .media.product { min-height: 46vh; }
+      .mt .copy { padding: 48px 22px; }
+      .mt .copy h2 { font-size: 30px; }
+      /* rooms */
+      .rooms-grid { grid-template-columns: repeat(2, 1fr); }
+      .room { padding: 26px 16px; min-height: 124px; }
+      .room .name { font-size: 16px; }
+      .rooms-foot { font-size: 22px; }
+      /* forms */
+      .form-row { flex-direction: column; }
+      .form-row button { width: 100%; padding: 14px; }
+      .promises { gap: 16px; }
+      .why { padding: 24px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO with nav -->
+  <header class="hero">
+    <nav>
+      <span class="nav-brand">Flora Veda <span class="living">Living</span></span>
+      <span class="nav-tag">Kelowna, BC</span>
+    </nav>
+    <div class="hero-video">
+      <video id="heroVideo" autoplay muted loop playsinline poster="https://framerusercontent.com/images/sqprr09y2scFLmWiSJBGJv8HS0.jpg?width=1600">
+        <source src="https://framerusercontent.com/assets/vYYlxCfOoS3TcLoNIYuNCn6XH8k.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-inner">
+      <p class="eyebrow">A holistic lifestyle brand — building in public</p>
+      <h1>Skincare is where it <em class="script">begins.</em> Not where it ends.</h1>
+    </div>
+  </header>
+
+  <!-- INTRO + FORM -->
+  <section class="section intro">
+    <div class="wrap reveal">
+      <p class="sub">
+        We're building Flora Veda from Kelowna — clean skincare first, then a whole way of living. Conscious of what you put <em class="script">in</em> your body, <em class="script">on</em> your body, and surround yourself with every day.
+      </p>
+      <div class="form-wrap">
+        <span class="form-label">Join the Inner Circle</span>
+        <div id="form-area">
+          <form class="form-row" id="emailForm" onsubmit="handleSubmit(event)">
+            <input type="email" placeholder="your@email.com" id="emailInput" required>
+            <button type="submit">I'm in</button>
+          </form>
+          <p class="form-note">No selling. Just the real story, before anyone else gets it.</p>
+        </div>
+        <div class="success" id="successMsg">You're in. We'll be in touch from the build.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section class="section manifesto">
+    <div class="wrap reveal">
+      <span class="eyebrow">Why we're really doing this</span>
+      <p class="big-quote">
+        Once you become aware of what you're putting in, on, and around your body —
+        <em class="script">you can't go back.</em>
+      </p>
+      <div class="body-col">
+        <p>Flora Veda didn't start as a skincare company. It started as a question: what would it look like to live <strong>fully conscious</strong> — to heal from the inside, and to love yourself completely while you do it?</p>
+        <p>Skin is just the first step. It's the largest organ you have, and the last one most people think to feed. So that's where we begin. But the goal was never one good cream. The goal is a life where everything you touch — your food, your home, your routine, your clothing — was chosen with the same care.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT TASTER -->
+  <section class="mt reveal">
+    <div class="media product">
+      <img src="product-tremella-serum.png" alt="Flora Veda Tremella + Sea Kelp Serum in a clean white dropper bottle" onerror="this.onerror=null;this.src='skin-first.png'">
+    </div>
+    <div class="copy">
+      <span class="eyebrow">A first taste · launching Christmas 2026</span>
+      <h2>Tremella + Sea Kelp<em class="script">Serum</em></h2>
+      <p>A featherweight hydrating serum — snow mushroom and sea kelp that hold water the way skin wishes it could. Clean, organic, and bottled in packaging that returns to the earth.</p>
+      <p><strong>The first of the lineup. Skin is just where we start.</strong></p>
+    </div>
+  </section>
+
+  <!-- ROOMS -->
+  <section class="section center">
+    <div class="wrap">
+      <div class="rooms-head reveal">
+        <h2>One outlook.<br><em class="script">Every</em> room of your life.</h2>
+        <p>Skincare is the doorway. Behind it is a whole way of living — every space, every ritual, considered through the same lens we use to formulate a serum. We're building toward all of it.</p>
+      </div>
+      <div class="two-up reveal">
+        <figure><img src="shelf-japandi.png" alt="A japandi bathroom shelf with cream Flora Veda bottles, linen and oak" loading="lazy"><figcaption>The bathroom — rituals, not routines.</figcaption></figure>
+        <figure><img src="tea-ritual.png" alt="Hands around a warm ceramic cup of botanical tea" loading="lazy"><figcaption>The kitchen — where healing starts.</figcaption></figure>
+      </div>
+      <div class="rooms-grid reveal">
+        <div class="room"><span class="num">01</span><span class="name">Personal Care</span><span class="note">Skincare, first. What goes on your body.</span></div>
+        <div class="room"><span class="num">02</span><span class="name">Bathroom</span><span class="note">Rituals, not routines.</span></div>
+        <div class="room"><span class="num">03</span><span class="name">Bedroom</span><span class="note">Rest as medicine.</span></div>
+        <div class="room"><span class="num">04</span><span class="name">Kitchen</span><span class="note">Where healing actually starts.</span></div>
+        <div class="room"><span class="num">05</span><span class="name">Food</span><span class="note">What goes in your body.</span></div>
+        <div class="room"><span class="num">06</span><span class="name">Farm</span><span class="note">Back to the source.</span></div>
+        <div class="room"><span class="num">07</span><span class="name">Work</span><span class="note">Intention carried into the day.</span></div>
+        <div class="room"><span class="num">08</span><span class="name">Clothing</span><span class="note">What touches your skin all day.</span></div>
+      </div>
+      <p class="rooms-foot reveal">Letting love lead the way through every step of your life.</p>
+    </div>
+  </section>
+
+  <!-- FREQUENCY -->
+  <section class="section frequency">
+    <div class="wrap reveal">
+      <span class="eyebrow">Made with nature — not just from it</span>
+      <h2>Nothing here is separate from <em class="script">her.</em></h2>
+      <p>We're weaving <strong>Mother Nature's own frequencies</strong> into how we make things — because nothing we create exists apart from the living world it came from. The plants, the soil, the water, the hands that grow our ingredients: all one system. We design with that truth instead of against it, so that what we make carries the same aliveness it was born from.</p>
+    </div>
+  </section>
+
+  <!-- PARTNERSHIP -->
+  <section class="section partner">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Who we're partnering with — and why</span>
+        <h2>This isn't plastic.<br>It's <em class="script">Vivomer.</em></h2>
+        <p class="partner-lead">
+          Our packaging is being built with <strong>Shellworks</strong> — a London material-innovation company that grows a plastic alternative called VIVOMER through natural fermentation. It behaves like plastic for as long as you need it. Then microorganisms in the soil see it as food and break it right back down. <strong>No microplastics. No toxic additives. Nothing left behind.</strong>
+        </p>
+      </div>
+      <div class="media-feature reveal">
+        <video autoplay muted loop playsinline>
+          <source src="https://framerusercontent.com/assets/ZVVObr6ohjPpzGWgNbb34Qy7c.mp4" type="video/mp4">
+        </video>
+      </div>
+      <p class="media-caption reveal">VIVOMER returning to the soil — Shellworks. Made to last, designed to disappear.</p>
+      <div class="why-grid reveal">
+        <div class="why"><h3>It aligns with everything</h3><p>We can't ask you to be conscious of what you put on your body and then hand it to you in a bottle that outlives your grandchildren. The vessel has to honour the same standard as the formula inside it.</p></div>
+        <div class="why"><h3>A step above greenwashing</h3><p>"Recyclable," "eco," "natural" — most of it is marketing. Less than a tenth of plastic is ever actually recycled. VIVOMER is verifiable: it composts at home, and Shellworks tests for the toxins ordinary plastics hide. Proof, not a label.</p></div>
+        <div class="why"><h3>Proven, not theoretical</h3><p>Shellworks has already replaced 8M+ plastic parts and diverted 240+ tonnes of plastic for brands worldwide. We're not running an experiment on you — we're choosing a material that's earned its place.</p></div>
+      </div>
+      <p class="partner-foot reveal">Learn more about the material at <a href="https://www.shellworks.com" target="_blank" rel="noopener">shellworks.com</a>. Conversations underway, 2026.</p>
+    </div>
+  </section>
+
+  <!-- PROCESS: how it's made -->
+  <section class="section process">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">How the packaging is made</span>
+        <h2>Made by nature.<br>Scaled with <em class="script">care.</em></h2>
+        <p class="process-lead">VIVOMER is grown, not drilled — a biomaterial made through natural fermentation of plant waste. It looks, feels and performs like plastic. It just won't leave microplastics behind. Here's how it's made, start to finish.</p>
+      </div>
+      <div class="steps reveal">
+        <div class="step">
+          <div class="loop"><img src="https://framerusercontent.com/images/OFRLeIkQjS6tifLEVtaSMEDORw.gif?width=540" alt="Animation of agricultural and industrial by-products gathered as feedstock for VIVOMER" loading="lazy"></div>
+          <span class="st-num">01</span>
+          <h3>Waste Feedstock</h3>
+          <p>By-products of existing agriculture and industry are the origin of VIVOMER — second-generation feedstocks that hold biogenic carbon from the atmosphere.</p>
+        </div>
+        <div class="step">
+          <div class="loop"><img src="https://framerusercontent.com/images/iI7jxS7T9EKi8TZ7zomjxws0WNA.gif?width=540" alt="Video of microbial fermentation inside a large bioreactor converting feedstock into natural polymers" loading="lazy"></div>
+          <span class="st-num">02</span>
+          <h3>Microbial Fermentation</h3>
+          <p>Naturally occurring microorganisms convert the feedstock into natural polymers inside their cells — the same way they have for billions of years.</p>
+        </div>
+        <div class="step">
+          <div class="loop"><img src="https://framerusercontent.com/images/tEVUMwXtTa2pFP7kaB2vKfWG7Tw.gif?width=540" alt="A hand sifting raw VIVOMER pellets ready to be shaped using existing manufacturing equipment" loading="lazy"></div>
+          <span class="st-num">03</span>
+          <h3>Extraction</h3>
+          <p>Those polymers are extracted and formed into VIVOMER pellets — ready to be shaped on the same equipment that makes ordinary plastic.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHARITY / GIVING -->
+  <section class="section giving">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Letting love lead</span>
+        <h2>Built to give <em class="script">back.</em></h2>
+        <p class="giving-lead">
+          Flora Veda was never meant to only take from the earth. A share of every sale will go toward <strong>regenerative farming, reforestation, and the growers and communities our ingredients come from</strong> — so the land and the people behind each bottle are better for our being here. Sourcing with integrity isn't a line on a label. It's the whole point.
+        </p>
+      </div>
+      <div class="give-two reveal">
+        <figure>
+          <img id="give-img-1" src="giving-morocco.png" alt="A Moroccan woman harvesting Damask roses in a field at golden hour" loading="lazy" onerror="this.onerror=null;this.src='giving-farmer.png'">
+          <figcaption>The rose growers of Morocco — where our Damask rose begins.</figcaption>
+        </figure>
+        <figure>
+          <img id="give-img-2" src="giving-india.png" alt="An Indian woman farmer harvesting botanical herbs and marigold in a sunlit field" loading="lazy" onerror="this.onerror=null;this.src='giving-seedling.png'">
+          <figcaption>The botanical farms of India — partners in every harvest.</figcaption>
+        </figure>
+      </div>
+      <p class="give-note reveal">Specific partners &amp; pledge details to be confirmed as we launch — this is our standing commitment.</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section cta">
+    <div class="wrap reveal">
+      <h2>Come along for<br>the <em class="script">build.</em></h2>
+      <p class="sub">We're documenting all of it — the sourcing, the formulating, the packaging, the mistakes. Join the Inner Circle and get the real story before anyone else.</p>
+      <div class="form-wrap">
+        <span class="form-label">Join the Inner Circle</span>
+        <div id="form-area-2">
+          <form class="form-row" id="emailForm2" onsubmit="handleSubmit(event, 2)">
+            <input type="email" placeholder="your@email.com" id="emailInput2" required>
+            <button type="submit">I'm in</button>
+          </form>
+          <p class="form-note">No selling. Just the real story, before anyone else gets it.</p>
+        </div>
+        <div class="success" id="successMsg2">You're in. We'll be in touch from the build.</div>
+      </div>
+      <div class="promises">
+        <span class="promise">Sourcing dispatches</span>
+        <span class="promise">First box access</span>
+        <span class="promise">Behind the build</span>
+      </div>
+      <p class="pod-teaser">Podcast dropping soon &nbsp;·&nbsp; <strong>Heal From the Inside</strong> &nbsp;·&nbsp; Recorded from home.</p>
+      <div class="social-links">
+        <a href="https://instagram.com/floraveda" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://tiktok.com/@floraveda" target="_blank" rel="noopener">TikTok</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>Heal From the Inside</span><span class="sep">—</span>
+      <span>No Microplastics</span><span class="sep">—</span>
+      <span>Home Compostable</span><span class="sep">—</span>
+      <span>Organically Sourced</span><span class="sep">—</span>
+      <span>No Greenwashing</span><span class="sep">—</span>
+      <span>Built to Give Back</span><span class="sep">—</span>
+      <span>Letting Love Lead</span><span class="sep">—</span>
+      <span>Kelowna BC</span><span class="sep">—</span>
+      <span>Heal From the Inside</span><span class="sep">—</span>
+      <span>No Microplastics</span><span class="sep">—</span>
+      <span>Home Compostable</span><span class="sep">—</span>
+      <span>Organically Sourced</span><span class="sep">—</span>
+      <span>No Greenwashing</span><span class="sep">—</span>
+      <span>Built to Give Back</span><span class="sep">—</span>
+      <span>Letting Love Lead</span><span class="sep">—</span>
+      <span>Kelowna BC</span><span class="sep">—</span>
+    </div>
+  </div>
+
+  <script>
+    function handleSubmit(e, n) {
+      e.preventDefault();
+      var suffix = n === 2 ? '2' : '';
+      var email = document.getElementById('emailInput' + suffix).value;
+      fetch('https://a.klaviyo.com/api/v2/list/XkfNAK/members', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ api_key: 'SjvfGr', profiles: [{ email: email }] })
+      }).catch(function(){});
+      document.getElementById('form-area' + (n === 2 ? '-2' : '')).style.display = 'none';
+      document.getElementById('successMsg' + suffix).style.display = 'block';
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+    /* ── Hero video trim: loop only the [START, END] segment ──
+       Set these two numbers (seconds) to the dropper-oil-on-hands → bottles-pushed-together shots.
+       END = 0 means "play to the natural end". */
+    var HERO_START = 4.0;
+    var HERO_END   = 13.0;
+    (function(){
+      var hv = document.getElementById('heroVideo');
+      if (!hv) return;
+      function clampStart(){ try { if (HERO_START > 0) hv.currentTime = HERO_START; } catch(e){} }
+      hv.addEventListener('loadedmetadata', function(){
+        if (HERO_END <= 0 || HERO_END > hv.duration) HERO_END = hv.duration;
+        clampStart();
+      });
+      hv.addEventListener('timeupdate', function(){
+        if (HERO_END > 0 && hv.currentTime >= HERO_END) clampStart() || (hv.currentTime = HERO_START);
+        if (HERO_START > 0 && hv.currentTime < HERO_START - 0.1) hv.currentTime = HERO_START;
+      });
+    })();
+  </script>
+
+</body>
+</html>
